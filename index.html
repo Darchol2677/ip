@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IP Address Information Analyzer</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts for Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-gradient" href="#" onclick="showSection('home')">
+                <i class="bi bi-globe2"></i> IP Analyzer
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" id="nav-home" href="#" onclick="showSection('home')">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="nav-analyzer" href="#" onclick="showSection('analyzer')">Analyzer</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="nav-subnet" href="#" onclick="showSection('subnet')">Subnet Calculator</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="nav-learn" href="#" onclick="showSection('learn')">Learn Networking</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="nav-about" href="#" onclick="showSection('about')">About Project</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <div class="container my-5" id="main-content">
+        
+        <!-- Home Section -->
+        <section id="section-home" class="view-section active">
+            <div class="row align-items-center mb-5">
+                <div class="col-lg-6 animate-slide-in-left">
+                    <h1 class="display-4 fw-bold mb-3">Master Your Network</h1>
+                    <p class="lead text-muted mb-4">A powerful, interactive tool to analyze IP addresses, calculate subnets, and learn the fundamentals of computer networking.</p>
+                    <button class="btn btn-primary btn-lg custom-btn" onclick="showSection('analyzer')">Start Analyzing <i class="bi bi-arrow-right"></i></button>
+                    <button class="btn btn-outline-secondary btn-lg ms-2" onclick="showSection('learn')">Learn Basics</button>
+                </div>
+                <div class="col-lg-6 text-center mt-5 mt-lg-0 animate-fade-in animate-stagger-1">
+                    <!-- Placeholder graphic -->
+                    <div class="hero-graphic glass-card p-5">
+                        <h2 class="text-primary mb-3">192.168.1.1</h2>
+                        <div class="d-flex justify-content-center gap-3 mb-3">
+                            <span class="badge bg-success">Class C</span>
+                            <span class="badge bg-info">Private</span>
+                            <span class="badge bg-warning text-dark">IPv4</span>
+                        </div>
+                        <p class="mb-0 text-white-50">Local Network Gateway</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row g-4 mt-2">
+                <div class="col-md-4 animate-fade-in animate-stagger-1">
+                    <div class="card h-100 feature-card glass-card">
+                        <div class="card-body text-center">
+                            <div class="icon-circle mb-3"><i class="bi bi-search text-primary"></i></div>
+                            <h4 class="card-title">Deep IP Analysis</h4>
+                            <p class="card-text text-muted">Instantly discover IP class, subnet mask, network address, broadcast address, and host capacity.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 animate-fade-in animate-stagger-2">
+                    <div class="card h-100 feature-card glass-card">
+                        <div class="card-body text-center">
+                            <div class="icon-circle mb-3"><i class="bi bi-calculator text-success"></i></div>
+                            <h4 class="card-title">Subnet Calculator</h4>
+                            <p class="card-text text-muted">Calculate complex subnetting scenarios using CIDR notation quickly and accurately.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 animate-fade-in animate-stagger-3">
+                    <div class="card h-100 feature-card glass-card">
+                        <div class="card-body text-center">
+                            <div class="icon-circle mb-3"><i class="bi bi-book text-warning"></i></div>
+                            <h4 class="card-title">Educational Resources</h4>
+                            <p class="card-text text-muted">Learn networking fundamentals like IPv4 vs IPv6, MAC Addresses, and Ports in an easy-to-understand format.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analyzer Section -->
+        <section id="section-analyzer" class="view-section d-none">
+            <div class="row justify-content-center mb-5">
+                <div class="col-lg-8">
+                    <div class="text-center mb-4">
+                        <h2 class="fw-bold">IP Address Analyzer</h2>
+                        <p class="text-muted">Enter any IPv4 or IPv6 address to get detailed network information.</p>
+                    </div>
+                    
+                    <div class="card glass-card shadow-lg p-4 mb-4">
+                        <div class="input-group input-group-lg mb-3">
+                            <input type="text" id="ipInput" class="form-control" placeholder="e.g., 192.168.1.1 or 8.8.8.8" aria-label="IP Address">
+                            <button class="btn btn-primary px-4 custom-btn" type="button" id="btnAnalyze">Analyze IP</button>
+                        </div>
+                        <div id="ipError" class="alert alert-danger d-none fade show" role="alert">
+                            Please enter a valid IP address.
+                        </div>
+                    </div>
+                    
+                    <!-- Loading Spinner -->
+                    <div id="analyzeLoading" class="text-center d-none my-4">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        <p class="mt-2 text-muted">Analyzing...</p>
+                    </div>
+
+                    <!-- Results Area -->
+                    <div id="analyzeResults" class="d-none animate-fade-in">
+                        <div class="row g-3">
+                            <!-- Basic Info -->
+                            <div class="col-md-6">
+                                <div class="card result-card h-100">
+                                    <div class="card-header bg-transparent border-bottom-0 pb-0">
+                                        <h5 class="text-primary"><i class="bi bi-info-circle me-2"></i>Identification</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <ul class="list-group list-group-flush bg-transparent">
+                                            <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent">
+                                                Version <strong id="resVersion">-</strong>
+                                            </li>
+                                            <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent">
+                                                Class <strong id="resClass">-</strong>
+                                            </li>
+                                            <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent">
+                                                Type <strong id="resType">-</strong>
+                                            </li>
+                                            <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent">
+                                                Binary <span id="resBinary" class="text-break font-monospace small">-</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Network Bounds -->
+                            <div class="col-md-6">
+                                <div class="card result-card h-100">
+                                    <div class="card-header bg-transparent border-bottom-0 pb-0">
+                                        <h5 class="text-success"><i class="bi bi-diagram-3 me-2"></i>Network Boundaries</h5>
+                                    </div>
+                                    <div class="card-body border-0">
+                                        <ul class="list-group list-group-flush bg-transparent">
+                                            <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent">
+                                                Default Subnet Mask <strong id="resMask">-</strong>
+                                            </li>
+                                            <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent">
+                                                Network Address <strong id="resNetwork">-</strong>
+                                            </li>
+                                            <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent">
+                                                Broadcast Address <strong id="resBroadcast">-</strong>
+                                            </li>
+                                            <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent">
+                                                Usable Hosts <strong id="resHosts">-</strong>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Geo Info (Optional API usage later) -->
+                            <div class="col-12" id="geoInfoCard">
+                                <div class="card result-card">
+                                    <div class="card-header bg-transparent border-bottom-0 pb-0">
+                                        <h5 class="text-warning"><i class="bi bi-geo-alt me-2"></i>Geolocation & ISP</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row text-center">
+                                            <div class="col-md-4 mb-3 mb-md-0">
+                                                <div class="text-muted small text-uppercase fw-bold">Country</div>
+                                                <div id="resCountry" class="fw-semibold text-white fs-5">-</div>
+                                            </div>
+                                            <div class="col-md-4 mb-3 mb-md-0">
+                                                <div class="text-muted small text-uppercase fw-bold">City / Region</div>
+                                                <div id="resCity" class="fw-semibold text-white fs-5">-</div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="text-muted small text-uppercase fw-bold">ISP / Org</div>
+                                                <div id="resISP" class="fw-semibold text-white fs-5">-</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Subnet Calculator Section -->
+        <section id="section-subnet" class="view-section d-none">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="text-center mb-4">
+                        <h2 class="fw-bold">Subnet Calculator</h2>
+                        <p class="text-muted">Calculate subnets quickly using IP and CIDR notation (e.g., 192.168.1.0/24)</p>
+                    </div>
+                    
+                    <div class="card glass-card shadow-lg p-4 mb-4">
+                        <div class="row g-3">
+                            <div class="col-md-8">
+                                <label for="subnetIpInput" class="form-label text-muted">Network IP Address</label>
+                                <input type="text" id="subnetIpInput" class="form-control form-control-lg" placeholder="192.168.1.0">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="cidrInput" class="form-label text-muted">CIDR Prefix</label>
+                                <div class="input-group input-group-lg">
+                                    <span class="input-group-text bg-dark border-secondary text-white">/</span>
+                                    <input type="number" id="cidrInput" class="form-control" placeholder="24" min="1" max="32">
+                                </div>
+                            </div>
+                            <div class="col-12 mt-4 text-center">
+                                <button class="btn btn-success btn-lg px-5 custom-btn" type="button" id="btnCalculate">Calculate Subnet</button>
+                            </div>
+                        </div>
+                        <div id="subnetError" class="alert alert-danger d-none mt-3 fade show" role="alert">
+                            Please enter valid IP and CIDR /1 to /32.
+                        </div>
+                    </div>
+
+                    <!-- Calculator Results -->
+                    <div id="subnetResults" class="d-none animate-fade-in card result-card">
+                        <div class="card-body">
+                            <h4 class="card-title text-center text-success mb-4">Subnet Details</h4>
+                            <div class="row text-center border-bottom border-secondary pb-3 mb-3">
+                                <div class="col-6">
+                                    <div class="text-muted small text-uppercase">Subnet Mask</div>
+                                    <div id="calcMask" class="fs-4 fw-bold">-</div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="text-muted small text-uppercase">Wildcard Mask</div>
+                                    <div id="calcWildcard" class="fs-4 fw-bold">-</div>
+                                </div>
+                            </div>
+                            <div class="row text-center border-bottom border-secondary pb-3 mb-3">
+                                <div class="col-6">
+                                    <div class="text-muted small text-uppercase">Network</div>
+                                    <div id="calcNetwork" class="fs-5">-</div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="text-muted small text-uppercase">Broadcast</div>
+                                    <div id="calcBroadcast" class="fs-5">-</div>
+                                </div>
+                            </div>
+                            <div class="row text-center">
+                                <div class="col-6">
+                                    <div class="text-muted small text-uppercase">Usable Host Range</div>
+                                    <div id="calcRange" class="fs-6">-</div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="text-muted small text-uppercase">Total Hosts</div>
+                                    <div id="calcTotalHosts" class="fs-5 text-primary fw-bold">-</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Learn Networking Section -->
+        <section id="section-learn" class="view-section d-none">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Learn Networking Fundamentals</h2>
+                <p class="text-muted">Explore core concepts to understand how devices communicate.</p>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="accordion custom-accordion" id="networkingAccordion">
+                        
+                        <!-- Item 1 -->
+                        <div class="accordion-item glass-card mb-3 border-0">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed bg-transparent text-white fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                                    What is an IP Address?
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#networkingAccordion">
+                                <div class="accordion-body text-white-50">
+                                    An <strong>Internet Protocol (IP) address</strong> is a unique numerical identifier assigned to every device connected to a computer network that uses the Internet Protocol for communication. It serves two main functions: 
+                                    <ul>
+                                        <li><strong>Host or Network Interface Identification:</strong> Distinguishing one device from another.</li>
+                                        <li><strong>Location Addressing:</strong> Providing a path to reach the device.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Item 2 -->
+                        <div class="accordion-item glass-card mb-3 border-0">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed bg-transparent text-white fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                                    IPv4 vs IPv6
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#networkingAccordion">
+                                <div class="accordion-body text-white-50">
+                                    <div class="table-responsive">
+                                        <table class="table table-dark table-striped">
+                                            <thead>
+                                                <tr>
+                                                    <th>Feature</th>
+                                                    <th>IPv4</th>
+                                                    <th>IPv6</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>Address Size</td>
+                                                    <td>32-bit number</td>
+                                                    <td>128-bit number</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Format</td>
+                                                    <td>Dotted Decimal (e.g., 192.168.1.1)</td>
+                                                    <td>Hexadecimal (e.g., 2001:0db8:85a3::8a2e:0370:7334)</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Address Space</td>
+                                                    <td>~4.3 billion addresses</td>
+                                                    <td>Virtually unlimited (340 undecillion)</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Item 3 -->
+                        <div class="accordion-item glass-card mb-3 border-0">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed bg-transparent text-white fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                                    Subnetting and Supernetting (CIDR)
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#networkingAccordion">
+                                <div class="accordion-body text-white-50">
+                                    <p><strong>Subnetting</strong> is the practice of dividing a network into two or more smaller networks (subnets). It improves network security and performance by reducing broadcast domains.</p>
+                                    <p><strong>Supernetting (Route Summarization)</strong> is combining multiple smaller subnets into one larger routing table entry, reducing router memory usage.</p>
+                                    <p><strong>CIDR (Classless Inter-Domain Routing)</strong> replaces the old Class A/B/C system. It appends a slash and number (e.g., /24) to denote how many bits are used for the network portion.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Item 4 -->
+                        <div class="accordion-item glass-card mb-3 border-0">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed bg-transparent text-white fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour">
+                                    MAC Addresses (Physical Address)
+                                </button>
+                            </h2>
+                            <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#networkingAccordion">
+                                <div class="accordion-body text-white-50">
+                                    A <strong>Media Access Control (MAC) address</strong> is a permanent physical address burned into a network interface card (NIC) by the manufacturer. While IP addresses can change (logical), MAC addresses typically do not.
+                                    <br><br>
+                                    Format: Six groups of two hexadecimal digits, separated by hyphens or colons (e.g., <code>00:1A:2B:3C:4D:5E</code>).
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Item 5 -->
+                        <div class="accordion-item glass-card mb-3 border-0">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed bg-transparent text-white fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive">
+                                    Ports in Networking
+                                </button>
+                            </h2>
+                            <div id="collapseFive" class="accordion-collapse collapse" data-bs-parent="#networkingAccordion">
+                                <div class="accordion-body text-white-50">
+                                    A <strong>port</strong> is a logical, virtual connection point where network connections start and end. If an IP address is like a street address for a building, the port is the specific apartment number inside.
+                                    <br><br>
+                                    Common Examples:
+                                    <ul>
+                                        <li><strong>Port 80:</strong> HTTP (Web Traffic)</li>
+                                        <li><strong>Port 443:</strong> HTTPS (Secure Web Traffic)</li>
+                                        <li><strong>Port 22:</strong> SSH (Secure Terminal Access)</li>
+                                        <li><strong>Port 53:</strong> DNS (Domain Name Resolution)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="section-about" class="view-section d-none">
+            <div class="row justify-content-center text-center">
+                <div class="col-lg-8">
+                    <h2 class="fw-bold mb-4">About the Project</h2>
+                    <div class="glass-card p-5">
+                        <i class="bi bi-mortarboard fs-1 text-primary mb-3"></i>
+                        <h3 class="mb-3">College DCN Project</h3>
+                        <p class="lead text-white-50 mb-0">
+                            This "IP Address Information Analyzer" is developed as an educational project for the Data Communication and Networking (DCN) course. It demonstrates deep understanding of IP addressing, subnetting calculations, and responsive frontend web development using HTML, CSS, robust JavaScript logic, and Bootstrap.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
